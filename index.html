@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한끼 지도 - 서울 노원구 맛집·카페 탐색기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>한끼 지도</h1>
+  <p>서울특별시 노원구에서 뭘 먹을지, 동네와 조건으로 좁혀 보세요.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="검색 조건">
+    <input id="q" type="search" placeholder="가게 이름, 태그(예: 혼밥)로 검색" aria-label="검색어">
+    <select id="area" aria-label="동네"><option value="">노원구 전체</option></select>
+    <select id="category" aria-label="종류"><option value="">전체 종류</option></select>
+    <select id="sort" aria-label="정렬">
+      <option value="rating">평점 높은 순</option>
+      <option value="priceAsc">가격 낮은 순</option>
+      <option value="name">이름 순</option>
+    </select>
+    <label class="range">최대 가격 <b><span id="priceLabel">15000</span>원</b>
+      <input id="price" type="range" min="4000" max="15000" step="500" value="15000">
+    </label>
+    <label class="check"><input id="favOnly" type="checkbox"> 즐겨찾기만</label>
+    <button id="pick" type="button" class="pick-btn">오늘 뭐 먹지?</button>
+  </section>
+
+  <div id="pickResult" class="pick-result" aria-live="polite"></div>
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <div class="layout">
+    <section>
+      <ul id="list" class="list"></ul>
+    </section>
+    <aside class="side">
+      <h2>종류별 가게 수</h2>
+      <canvas id="chart" height="220" aria-label="종류별 가게 수 도넛 차트" role="img"></canvas>
+      <p class="muted">※ 실제 가게가 아닌 샘플 데이터입니다.</p>
+    </aside>
+  </div>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-body" role="dialog" aria-modal="true">
+    <button id="close" type="button" aria-label="닫기">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
